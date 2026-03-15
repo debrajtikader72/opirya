@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Priya</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fff0f6;
+            overflow: hidden; /* Keeps the button inside the screen */
+        }
+
+        h1 {
+            color: #d63384;
+            text-align: center;
+            padding: 20px;
+            font-size: 24px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 20px; /* This keeps them side-by-side */
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        #yesBtn {
+            background-color: #28a745;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #dc3545;
+            color: white;
+            /* Position starts as relative to stay side-by-side */
+            position: relative; 
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>O Priya .. Tumi ki rag kore acho ??</h1>
+
+    <div class="button-group">
+        <button id="yesBtn" onclick="showMsg()">Ha</button>
+        <button id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()">Na</button>
+    </div>
+
+    <script>
+        function showMsg() {
+            alert("Rag kore na goo .. amn korle hoy bolo 😒");
+        }
+
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            
+            // On the first touch, we switch it to "fixed" so it can fly anywhere
+            btn.style.position = 'fixed';
+
+            // Calculate random coordinates
+            // Subtracting 100 ensures the button doesn't go off the edge
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+    </script>
+
+</body>
+</html>
